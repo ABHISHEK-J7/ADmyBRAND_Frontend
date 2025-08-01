@@ -39,7 +39,7 @@ const Contact = () => {
         throw new Error('Failed to send message');
       }
 
-      const result = await response.json();
+      await response.json();
       setSuccess(true);
       setFormData({
         name: '',

@@ -1,5 +1,5 @@
 // src/components/Testimonials.js
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './Testimonials.css';
 
 const Testimonials = () => {
@@ -51,13 +51,13 @@ const Testimonials = () => {
     fetchTestimonials();
   }, []);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-  };
+  }, [testimonials.length]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length);
-  };
+  }, [testimonials.length]);
   
   // Autoplay functionality
   useEffect(() => {
@@ -67,7 +67,7 @@ const Testimonials = () => {
       handleNext();
     }, 5000); // Change slide every 5 seconds
     return () => clearInterval(timer);
-  }, [testimonials.length]);
+  }, [testimonials.length, handleNext]);
 
   if (loading) {
     return (
